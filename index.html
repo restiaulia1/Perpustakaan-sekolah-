@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Barista</title>
+    <style>
+        :root {
+            --primary: #4e342e;
+            --secondary: #d7ccc8;
+            --accent: #ff8f00;
+            --danger: #e53935;
+            --success: #43a047;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fafafa; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid var(--primary); padding-bottom: 10px; }
+        h1 { color: var(--primary); margin: 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background-color: var(--primary); color: white; padding: 15px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+        tr:nth-child(even) { background-color: #fcfcfc; }
+
+        .category-tag { font-size: 0.8rem; background: var(--secondary); padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+        .qty-input { width: 60px; padding: 5px; border: 1px solid #ccc; border-radius: 4px; text-align: center; }
+        
+        .status { padding: 5px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+        .status-aman { background: #c8e6c9; color: var(--success); }
+        .status-low { background: #ffecb3; color: #f57c00; }
+        .status-critical { background: #ffcdd2; color: var(--danger); }
+
+        .btn-save { display: block; width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .btn-save:hover { background: #3e2723; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Coffe pineus wetan resort</h1>
+        <p>Update stok harian barista </p>
+    </header>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Kategori</th>
+                <th>Nama Bahan</th>
+                <th>Sisa Stok</th>
+                <th>Satuan</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="category-tag">Beans</span></td>
+                <td>House Blend Arabica</td>
+                <td><input type="number" class="qty-input" value="12"></td>
+                <td>Kg</td>
+                <td><span class="status status-aman">Aman</span></td>
+            </tr>
+            <tr>
+                <td><span class="category-tag">Beans</span></td>
+                <td>Single Origin Robusta</td>
+                <td><input type="number" class="qty-input" value="2"></td>
+                <td>Kg</td>
+                <td><span class="status status-low">Menipis</span></td>
+            </tr>
+            <tr>
+                <td><span class="category-tag">Syrup</span></td>
+                <td>Sirup Stroberi</td>
+                <td><input type="number" class="qty-input" value="5"></td>
+                <td>Botol</td>
+                <td><span class="status status-aman">Aman</span></td>
+            </tr>
+            <tr>
+                <td><span class="category-tag">Syrup</span></td>
+                <td>Sirup Coklat</td>
+                <td><input type="number" class="qty-input" value="1"></td>
+                <td>Botol</td>
+                <td><span class="status status-critical">Hampir Habis</span></td>
+            </tr>
+            <tr>
+                <td><span class="category-tag">Syrup</span></td>
+                <td>Sirup Vanila</td>
+                <td><input type="number" class="qty-input" value="3"></td>
+                <td>Botol</td>
+                <td><span class="status status-aman">Aman</span></td>
+            </tr>
+            <tr>
+                <td><span class="category-tag">Dairy</span></td>
+                <td>Fresh Milk (Susu UHT)</td>
+                <td><input type="number" class="qty-input" value="24"></td>
+                <td>Liter</td>
+                <td><span class="status status-aman">Aman</span></td>
+            </tr>
+            <tr>
+                <td><span class="category-tag">Dairy</span></td>
+                <td>Oat Milk</td>
+                <td><input type="number" class="qty-input" value="0"></td>
+                <td>Liter</td>
+                <td><span class="status status-critical">Habis</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button class="btn-save" onclick="alert('Data stok berhasil disimpan ke database (simulasi)')">
+        Simpan Perubahan Stok
+    </button>
+</div>
+
+</body>
+</html>
