@@ -1,133 +1,206 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js'
-import { 
-    getFirestore, 
-    collection, 
-    addDoc, 
-    deleteDoc, 
-    doc, 
-    onSnapshot,
-    query,
-    orderBy 
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDocs,
+  getDoc,
+  addDoc,
+  deleteDoc,
+  updateDoc,
+  query,
+  orderBy,
+  where
 } from 'https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js'
-
-// 1. Konfigurasi Firebase (Tetap gunakan API Key Anda)
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-    apiKey: "AIzaSyDGYnq4VKq-YGu4RbfoI_ZHez9fishYjZo",
-    authDomain: "insan-cemerlang-afd2f.firebaseapp.com",
-    projectId: "insan-cemerlang-afd2f",
-    storageBucket: "insan-cemerlang-afd2f.appspot.com",
-    messagingSenderId: "686649580589",
-    appId: "1:686649580589:web:61374bbbd68adb604eaca4"
+  apiKey: "AIzaSyDGYnq4VKq-YGu4RbfoI_ZHez9fishYjZo",
+  authDomain: "insan-cemerlang-afd2f.firebaseapp.com",
+  projectId: "insan-cemerlang-afd2f",
+  storageBucket: "insan-cemerlang-afd2f.appspot.com",
+  messagingSenderId: "686649580589",
+  appId: "1:686649580589:web:61374bbbd68adb604eaca4",
+  measurementId: "G-LNZTQBCE26"
 };
 
-// Inisialisasi
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const perpusCol = collection(db, "peminjaman_buku");
+//inisialisasi firebase
+const aplikasi = initializeApp(firebaseConfig)
+const basisdata = getFirestore(aplikasi)
 
-// 2. Referensi Elemen UI (Pastikan ID di HTML sesuai)
-const judulInput = document.getElementById('judulBuku');
-const kategoriInput = document.getElementById('kategori');
-const peminjamInput = document.getElementById('peminjam');
-const btnPinjam = document.querySelector('.btn-add');
-const tabelBody = document.getElementById('tabelBody');
-const pesanKosong = document.getElementById('pesanKosong');
+//fungsi ambil daftar barang 
+export async function ambilDaftarBarang() {
+  const refDokumen = collection(basisdata, "inventory");
+  const kueri = query(refDokumen, orderBy("item"));
+  const cuplikanKueri = await getDocs(kueri);
+  
+  let hasilKueri = [];
+  cuplikanKueri.forEach((dokumen) => {
+    hasilKueri.push({
+      id: dokumen.id,
+      item: dokumen.data().item,
+      jumlah: dokumen.data().jumlah,
+      harga: dokumen.data().harga
+    })
+  })
 
-// 3. Fungsi Tambah Data Pinjaman ke Firebase
-async function tambahPinjaman() {
-    const judul = judulInput.value.trim();
-    const kategori = kategoriInput.value;
-    const peminjam = peminjamInput.value.trim();
-    
-    // Format tanggal: 21 Okt 2023
-    const opsiTgl = { day: 'numeric', month: 'short', year: 'numeric' };
-    const tanggalPinjam = new Date().toLocaleDateString('id-ID', opsiTgl);
-
-    if (judul === "" || peminjam === "") {
-        alert("📚 Oops! Judul buku dan nama peminjam tidak boleh kosong.");
-        return;
-    }
-
-    try {
-        btnPinjam.disabled = true;
-        btnPinjam.innerText = "MENCATAT...";
-        
-        await addDoc(perpusCol, {
-            judul: judul,
-            kategori: kategori,
-            peminjam: peminjam,
-            tanggal: tanggalPinjam,
-            createdAt: new Date() // Digunakan untuk pengurutan (sorting)
-        });
-
-        // Reset Form
-        judulInput.value = '';
-        peminjamInput.value = '';
-        console.log("✅ Data peminjaman berhasil dicatat!");
-    } catch (error) {
-        console.error("Error database: ", error);
-        alert("Gagal terhubung ke server perpustakaan.");
-    } finally {
-        btnPinjam.disabled = false;
-        btnPinjam.innerText = "PINJAM BUKU";
-    }
+  return hasilKueri;
 }
 
-// 4. Fungsi Kembalikan Buku (Hapus Data)
-window.kembalikanBuku = async (id) => {
-    if (confirm("Konfirmasi: Apakah buku ini sudah dikembalikan ke rak?")) {
-        try {
-            await deleteDoc(doc(db, "peminjaman_buku", id));
-            console.log("📖 Buku telah tersedia kembali.");
-        } catch (error) {
-            console.error("Error saat pengembalian: ", error);
-        }
-    }
-};
-
-// 5. Monitor Data Real-Time
-function monitorPerpustakaan() {
-    // Query: Urutkan berdasarkan waktu input terbaru (descending)
-    const q = query(perpusCol, orderBy("createdAt", "desc"));
+// menambah barang ke keranjang 
+export async function tambahBarangKeKeranjang(
+  idbarang,
+  nama,
+  harga,
+  jumlah,
+  idpelanggan,
+  namapelanggan
+  ) {
+  try {
+     // periksa apakah idbarang sudah ada di collection transaksi?
+     
+     // mengambil data di seluruh collection transaksi
+     let refDokumen = collection(basisdata, "transaksi")
     
-    onSnapshot(q, (snapshot) => {
-        tabelBody.innerHTML = '';
-        
-        if (snapshot.empty) {
-            pesanKosong.style.display = 'block';
-        } else {
-            pesanKosong.style.display = 'none';
-            snapshot.forEach((doc) => {
-                const item = doc.data();
-                const id = doc.id;
-                
-                // Logika Badge Warna Kategori
-                let badgeClass = '';
-                if(item.kategori === 'Fiksi') badgeClass = 'badge-fiksi';
-                else if(item.kategori === 'Non-Fiksi') badgeClass = 'badge-nonfiksi';
-                else badgeClass = 'badge-referensi';
+    // membuat query untuk mencari data berdasarkan idbarang
+    let querybarang = query(refDokumen, where("idbarang", "==", idbarang))
+    
+    let snapshotBarang = await getDocs(querybarang)
+    let jumlahRecord = 0
+    let idtransaksi = ''
+    let jumlahsebelumnya = 0
+    
+    snapshotBarang.forEach((dokumen) => {
+      jumlahRecord++
+      idtransaksi = dokumen.id
+      jumlahsebelumnya = dokumen.data().jumlah
+    })
+    
+     if(jumlahRecord == 0) {
+       // kalau belum ada, tambahkan langsung ke collection 
+       const refDokumen = await addDoc(collection(basisdata, "transaksi"), {
+      idbarang: idbarang,
+      nama: nama,
+      harga: harga,
+      jumlah: jumlah,
+      idpelanggan: idpelanggan,
+      namapelanggan: namapelanggan
+    })
+     } else if (jumahRecord == 1){
+      // kalau sudah ada, tambahkan jumlahnya saja
+      await updateDoc(doc(basisdata, "transaksi", idtransaksi), { jumlah: jumlahsebelumnya})
+     }
 
-                const row = `
-                    <tr style="animation: fadeIn 0.4s ease-out forwards;">
-                        <td style="color: #94a3b8; font-weight: 500;">${item.tanggal}</td>
-                        <td>
-                            <span style="font-weight: 700; color: #1e293b; display: block;">${item.judul}</span>
-                        </td>
-                        <td><span class="badge ${badgeClass}">${item.kategori}</span></td>
-                        <td><span style="font-size: 13px; color: #64748b;">👤 ${item.peminjam}</span></td>
-                        <td>
-                            <button class="btn btn-delete" onclick="kembalikanBuku('${id}')">Kembalikan</button>
-                        </td>
-                    </tr>
-                `;
-                tabelBody.innerHTML += row;
-            });
-        }
-    });
+     
+    // menyimpan data ke collection transaksi 
+    
+    
+    // menampilkan pesan berhasil 
+    console.log("berhasil menyimpan keranjang")
+  } catch (error) {
+    // menampilkan pesan gagal 
+    console.log(error)
+  }
 }
 
-// 6. Event Listeners
-btnPinjam.addEventListener('click', tambahPinjaman);
+//menampilkan barang di keranjang 
+export async function ambilDaftarBarangDiKeranjang() {
+  const refDokumen = collection(basisdata, "transaksi");
+  const kueri = query(refDokumen, orderBy("nama"));
+  const cuplikanKueri = await getDocs(kueri);
+  
+  let hasilKueri = [];
+  cuplikanKueri.forEach((dokumen) => {
+    hasilKueri.push({
+      id: dokumen.id,
+      item: dokumen.data().item,
+      nama: dokumen.data().nama,
+      jumlah: dokumen.data().jumlah,
+      harga: dokumen.data().harga
+    })
+  })
 
-// Jalankan sistem saat website dibuka
-monitorPerpustakaan();
+  return hasilKueri;
+}
+
+ export async function hapusBarangDariKeranjang(id) {
+   await deleteDoc(doc(basisdata, "transaksi", id))
+ }
+ export async function ambilDaftarPelanggan() {
+  const refDokumen = collection(basisdata, "pelanggan");
+  const kueri = query(refDokumen, orderBy("nama"));
+  const cuplikankueri = await getDocs(kueri);
+
+  let hasilkueri = [];
+  cuplikankueri.forEach((dokumen) => {
+    hasilkueri.push({
+      id: dokumen.id,
+      nama: dokumen.data().nama,
+      alamat: dokumen.data().alamat,
+      nohape: dokumen.data().nohape
+
+    })
+  })
+
+  return hasilkueri;
+}
+
+ export async function ambilBarangKeranjang() {
+   let refDokumen = collection(basisdata, "transaksi")
+   
+   // membuat query untuk mencari data yg masih proses
+   let queryBarangProses = query(refDokumen, where("idPelanggan", "==", "proses"))
+   
+   let snapshotBarang = await getDocs(queryBarangProses)
+   let hasilkuery = []
+   snapshotBarang.forEach((dokumen) => {
+     hasilkueri.push({
+       id: dokumen.id,
+      nama: dokumen.data().nama,
+      alamat: dokumen.data().alamat,
+      harga: dokumen.data().harga,
+      idpelangga: dokumen.data().idpelanggan,
+      namapelanggan: dokumen.data().namapelanggan,
+     })
+     
+     return hasilkueri
+ })
+ }
+ 
+ export async function ubahBarangprosesdikeranjang(id, idpelanggan, namapelanggan)
+    {
+
+     await updateDoc(
+       doc(basisdata,"transaksi", id),
+       { idpelanggan: idpelanggan, namapelanggan: namapelanggan }
+       )
+   
+ }
+
+export async function ambilpelanggan(id) {
+  const refDokumen = await doc(basisdata,"pelanggan",id)
+  const snapshotDokumen = await getDoc(refDokumen)
+  
+  return await snapshotDokumen.data()
+}
+
+export async function daftarBarangNotaPelanggan(idpelanggan)
+{
+   let refDokumen = collection(basisdata, "transaksi")
+   
+   // membuat query mencari data pelanggan tertentu 
+   let queryBarangProses = query(refDokumen, where("idPelanggan", "==", "proses"))
+   
+   let snapshotBarang = await getDocs(queryBarangProses)
+   let hasilkuery = []
+   snapshotBarang.forEach((dokumen) => {
+     hasilkueri.push({
+       id: dokumen.id,
+      nama: dokumen.data().nama,
+      alamat: dokumen.data().alamat,
+      harga: dokumen.data().harga,
+      idpelangga: dokumen.data().idpelanggan,
+      namapelanggan: dokumen.data().namapelanggan,
+     })
+     
+     return hasilkueri
+   })

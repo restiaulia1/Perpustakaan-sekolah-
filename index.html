@@ -6,7 +6,7 @@
     <title>E-Library | Sistem Informasi Perpustakaan</title>
     <style>
         :root {
-            --primary: #059669;
+            --primary: #059669; /* Emerald Green */
             --secondary: #64748b;
             --accent: #f59e0b;
             --danger: #ef4444;
@@ -15,7 +15,7 @@
         }
 
         body {
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg);
             color: #1e293b;
             margin: 0;
@@ -31,17 +31,18 @@
         /* Header */
         header {
             background: var(--white);
-            padding: 2rem;
-            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
             text-align: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
         }
 
-        header h1 { margin: 0; color: var(--primary); font-size: 1.8rem; }
-        header p { color: var(--secondary); margin: 5px 0 0; }
+        header h1 { margin: 0; color: var(--primary); font-size: 2rem; letter-spacing: -0.025em; }
+        header p { color: var(--secondary); margin: 8px 0 0; font-size: 1.1rem; }
 
-        /* Main Content Layout */
+        /* Layout Grid */
         .main-grid {
             display: grid;
             grid-template-columns: 1fr 350px;
@@ -52,117 +53,156 @@
             .main-grid { grid-template-columns: 1fr; }
         }
 
-        /* Form & Table Section */
+        /* Card System */
         .card {
             background: var(--white);
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.8rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             margin-bottom: 2rem;
-        }
-
-        .form-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr auto;
-            gap: 10px;
-            align-items: end;
-        }
-
-        @media (max-width: 600px) {
-            .form-group { grid-template-columns: 1fr; }
-        }
-
-        input, select {
-            padding: 10px;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #0f172a;
+        }
+
+        /* Form Styling */
+        .form-group-wrapper {
+            display: grid;
+            grid-template-columns: 1.5fr 1.5fr 1fr auto;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        @media (max-width: 650px) {
+            .form-group-wrapper { grid-template-columns: 1fr; }
+        }
+
+        label { display: block; font-size: 13px; font-weight: 600; color: var(--secondary); margin-bottom: 6px; }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
             font-size: 14px;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
         }
 
         .btn {
-            padding: 10px 20px;
+            padding: 12px 24px;
             border: none;
-            border-radius: 8px;
-            font-weight: 600;
+            border-radius: 10px;
+            font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-primary { background: var(--primary); color: white; }
-        .btn-primary:hover { background: #047857; }
+        .btn-primary:hover { background: #047857; transform: translateY(-1px); }
 
-        /* Sidebar Info */
+        /* Sidebar Info Box */
         .info-box {
-            background: #fffbeb;
-            border-left: 4px solid var(--accent);
-            padding: 1.2rem;
-            margin-bottom: 1rem;
-            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            border: 1px solid transparent;
         }
 
-        .info-box h3 { margin-top: 0; font-size: 1rem; color: #92400e; }
-        .info-box ul { padding-left: 20px; margin-bottom: 0; font-size: 13px; }
+        .info-rules { background: #ecfdf5; border-color: #a7f3d0; }
+        .info-danger { background: #fff1f2; border-color: #fecdd3; }
 
-        /* Table */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-        }
+        .info-box h3 { margin-top: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+        .info-box ul { padding-left: 20px; margin: 10px 0 0; font-size: 14px; color: #334155; }
+        .info-box li { margin-bottom: 8px; }
 
-        th { text-align: left; padding: 12px; border-bottom: 2px solid #f1f5f9; color: var(--secondary); font-size: 13px; }
-        td { padding: 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        /* Table Styling */
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 16px; background: #f8fafc; color: var(--secondary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+        td { padding: 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
 
         .badge {
-            padding: 4px 8px;
-            border-radius: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
             font-size: 11px;
-            font-weight: bold;
+            font-weight: 700;
+            display: inline-block;
         }
+        .badge-fiksi { background: #dcfce7; color: #166534; }
+        .badge-non { background: #e0f2fe; color: #075985; }
 
-        .btn-del { color: var(--danger); background: #fef2f2; font-size: 12px; }
+        .btn-action {
+            color: var(--danger);
+            background: #fff1f2;
+            padding: 6px 12px;
+            font-size: 12px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-action:hover { background: var(--danger); color: white; }
+
+        .empty-state { text-align: center; padding: 40px; color: #94a3b8; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>📚 Perpustakaan Digital Sekolah</h1>
-        <p>Membaca adalah Jendela Dunia</p>
+        <h1>📚 Perpustakaan sekolah insan cemerlang </h1>
+        <p>Kelola peminjaman buku jadi lebih mudah dan rapih</p>
     </header>
 
     <div class="main-grid">
         <div class="content-area">
             <div class="card">
-                <h2 style="font-size: 1.2rem; margin-top: 0;">Form Peminjaman</h2>
-                <div class="form-group">
+                <div class="card-title">📝 Input Peminjaman Baru</div>
+                <div class="form-group-wrapper">
                     <div>
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px">Judul Buku</label>
-                        <input type="text" id="judul" style="width:90%" placeholder="Nama Buku">
+                        <label>Judul Buku</label>
+                        <input type="text" id="judul" placeholder="Judul Buku...">
                     </div>
                     <div>
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px">Peminjam</label>
-                        <input type="text" id="nama" style="width:90%" placeholder="Nama Siswa">
+                        <label>Nama Peminjam</label>
+                        <input type="text" id="nama" placeholder="Nama Siswa/Guru...">
                     </div>
                     <div>
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px">Kategori</label>
-                        <select id="kategori" style="width:100%">
+                        <label>Kategori</label>
+                        <select id="kategori">
                             <option value="Fiksi">Fiksi</option>
                             <option value="Non-Fiksi">Non-Fiksi</option>
                         </select>
                     </div>
-                    <button class="btn btn-primary" id="btnSimpan">SIMPAN</button>
+                    <button class="btn btn-primary" id="btnSimpan">PINJAM</button>
                 </div>
             </div>
 
             <div class="card">
-                <h2 style="font-size: 1.2rem; margin-top: 0;">Daftar Peminjaman Aktif</h2>
-                <div style="overflow-x: auto;">
+                <div class="card-title">📋 Daftar Peminjaman Aktif</div>
+                <div class="table-container">
                     <table>
                         <thead>
                             <tr>
                                 <th>Tanggal</th>
-                                <th>Judul Buku</th>
+                                <th>Buku & Kategori</th>
                                 <th>Peminjam</th>
                                 <th>Aksi</th>
                             </tr>
@@ -170,30 +210,32 @@
                         <tbody id="tabelBody"></tbody>
                     </table>
                 </div>
-                <div id="pesanKosong" style="text-align:center; padding:20px; color:#94a3b8; display:none;">
-                    Tidak ada buku yang sedang dipinjam.
+                <div id="pesanKosong" class="empty-state" style="display:none;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="80" style="opacity: 0.3; margin-bottom: 10px;"><br>
+                    Belum ada riwayat peminjaman.
                 </div>
             </div>
         </div>
 
         <aside>
-            <div class="info-box">
-                <h3>📖 Cara Peminjaman</h3>
+            <div class="info-box info-rules">
+                <h3 style="color: #065f46;">📖 Cara Meminjam</h3>
                 <ul>
-                    <li>Bawa Kartu Pelajar yang berlaku.</li>
-                    <li>Maksimal meminjam 2 buku.</li>
-                    <li>Durasi pinjam maksimal 7 hari.</li>
-                    <li>Lapor petugas jika buku rusak.</li>
+                    <li>Pilih buku yang tersedia di rak.</li>
+                    <li>Isi form di samping dengan benar.</li>
+                    <li>Maksimal meminjam **2 buku**.</li>
+                    <li>Durasi peminjaman **7 hari**.</li>
+                    <li>Pastikan buku kembali dalam kondisi baik.</li>
                 </ul>
             </div>
 
-            <div class="info-box" style="background: #fef2f2; border-left-color: var(--danger);">
+            <div class="info-box info-danger">
                 <h3 style="color: #991b1b;">⚠️ Ketentuan Denda</h3>
-                <p style="font-size: 13px; color: #991b1b;">Keterlambatan pengembalian buku dikenakan denda:</p>
-                <ul style="color: #991b1b;">
-                    <li><b>Rp 1.000 / hari</b> per buku.</li>
-                    <li>Kerusakan ringan: Rp 5.000.</li>
-                    <li>Buku hilang: Ganti buku yang sama atau bayar seharga buku.</li>
+                <p style="font-size: 13px; color: #991b1b; margin-bottom: 0;">Terlambat mengembalikan buku?</p>
+                <ul>
+                    <li style="color: #b91c1c; font-weight: bold;">Rp 1.000 / Hari per buku</li>
+                    <li><b>Rusak:</b> Biaya perbaikan (Rp 5rb - 10rb).</li>
+                    <li><b>Hilang:</b> Mengganti buku yang sama.</li>
                 </ul>
             </div>
         </aside>
@@ -206,6 +248,7 @@
         getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy 
     } from 'https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js'
 
+    // Ganti dengan konfigurasi Firebase Anda sendiri
     const firebaseConfig = {
         apiKey: "AIzaSyDGYnq4VKq-YGu4RbfoI_ZHez9fishYjZo",
         authDomain: "insan-cemerlang-afd2f.firebaseapp.com",
@@ -217,37 +260,47 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const colRef = collection(db, "peminjaman_sekolah");
+    const colRef = collection(db, "peminjaman_sekolah_v2");
 
     const btnSimpan = document.getElementById('btnSimpan');
     const tabelBody = document.getElementById('tabelBody');
     const pesanKosong = document.getElementById('pesanKosong');
 
-    // Tambah Data
+    // Fungsi Tambah Data
     btnSimpan.onclick = async () => {
         const judul = document.getElementById('judul').value;
         const nama = document.getElementById('nama').value;
         const kategori = document.getElementById('kategori').value;
-        const tgl = new Date().toLocaleDateString('id-ID');
+        
+        // Simpan tanggal dalam format ISO agar bisa dihitung dendanya nanti
+        const tglSekarang = new Date();
+        const tglString = tglSekarang.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
 
-        if(!judul || !nama) return alert("Isi data dulu ya!");
+        if(!judul || !nama) return alert("Mohon isi judul buku dan nama peminjam!");
 
-        await addDoc(colRef, {
-            judul, nama, kategori, tanggal: tgl, timestamp: new Date()
-        });
-
-        document.getElementById('judul').value = '';
-        document.getElementById('nama').value = '';
-    };
-
-    // Hapus Data
-    window.hapusData = async (id) => {
-        if(confirm("Buku sudah dikembalikan?")) {
-            await deleteDoc(doc(db, "peminjaman_sekolah", id));
+        try {
+            await addDoc(colRef, {
+                judul, 
+                nama, 
+                kategori, 
+                tanggalDisplay: tglString, 
+                timestamp: tglSekarang.getTime()
+            });
+            document.getElementById('judul').value = '';
+            document.getElementById('nama').value = '';
+        } catch (e) {
+            alert("Gagal menyimpan data!");
         }
     };
 
-    // Monitor Data
+    // Fungsi Hapus (Kembali)
+    window.kembalikanBuku = async (id) => {
+        if(confirm("Konfirmasi buku sudah diterima dan dalam kondisi baik?")) {
+            await deleteDoc(doc(db, "peminjaman_sekolah_v2", id));
+        }
+    };
+
+    // Real-time Update
     onSnapshot(query(colRef, orderBy("timestamp", "desc")), (snapshot) => {
         tabelBody.innerHTML = '';
         if(snapshot.empty) {
@@ -255,18 +308,32 @@
             return;
         }
         pesanKosong.style.display = 'none';
+
         snapshot.forEach(d => {
             const item = d.data();
+            const badgeClass = item.kategori === 'Fiksi' ? 'badge-fiksi' : 'badge-non';
+            
             tabelBody.innerHTML += `
                 <tr>
-                    <td>${item.tanggal}</td>
-                    <td><b>${item.judul}</b> <br> <small>${item.kategori}</small></td>
-                    <td>👤 ${item.nama}</td>
-                    <td><button class="btn btn-del" onclick="hapusData('${d.id}')">Kembali</button></td>
+                    <td style="color: #64748b; font-weight: 500;">${item.tanggalDisplay}</td>
+                    <td>
+                        <div style="font-weight: 700; color: #1e293b;">${item.judul}</div>
+                        <span class="badge ${badgeClass}">${item.kategori}</span>
+                    </td>
+                    <td>
+                        <div style="display: flex; align-items:center; gap: 8px;">
+                            <div style="width: 30px; height: 30px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 12px;">👤</div>
+                            <b>${item.nama}</b>
+                        </div>
+                    </td>
+                    <td>
+                        <button class="btn btn-action" onclick="kembalikanBuku('${d.id}')">Kembalikan</button>
+                    </td>
                 </tr>
             `;
         });
     });
 </script>
+
 </body>
 </html>
